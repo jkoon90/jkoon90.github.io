@@ -17,7 +17,13 @@
  *   WORKLOG_MODEL    요약 모델 (기본 sonnet)
  *   WORKLOG_MIN_TURNS 이보다 사용자 메시지가 적은 세션은 건너뜀 (기본 3)
  *   WORKLOG_CLAUDE_BIN claude 실행 파일 (기본 claude, 테스트용)
+ *   WORKLOG_TIMEOUT_MS 요약 제한 시간, 넘으면 종료 (기본 180000)
  *   WORKLOG_DISABLE=1  기록 끄기
+ *
+ * 멈춤 방지
+ *   - hook: stdin이 3초 안에 닫히지 않으면 포기하고 종료. settings의 timeout(10초)도 함께 건다.
+ *   - worker: claude -p 가 WORKLOG_TIMEOUT_MS 안에 끝나지 않으면 종료시키고 .hook.log에 남긴다.
+ *   - claude 실행 파일을 못 찾는 등 실행 오류도 .hook.log에만 남기고 조용히 끝낸다.
  */
 import { spawn, execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -31,6 +37,8 @@ const OWNERS = (env.WORKLOG_OWNERS || "jkoon90").split(",").map((s) => s.trim().
 const MODEL = env.WORKLOG_MODEL || "sonnet";
 const MIN_TURNS = Number(env.WORKLOG_MIN_TURNS || 3);
 const CLAUDE_BIN = env.WORKLOG_CLAUDE_BIN || "claude";
+const TIMEOUT_MS = Number(env.WORKLOG_TIMEOUT_MS || 180_000);
+const STDIN_TIMEOUT_MS = 3_000;
 const MAX_CHARS = 60_000;
 
 function debug(msg) {
@@ -107,6 +115,12 @@ const PROMPT = `다음은 개발자 배준경이 Claude Code로 진행한 작업
 `;
 
 function runWorker(payloadPath) {
+  // 최후의 안전장치: 무슨 일이 있어도 제한 시간 + 10초 뒤에는 worker가 끝난다
+  setTimeout(() => {
+    debug("worker: hard exit");
+    process.exit(0);
+  }, TIMEOUT_MS + 10_000).unref();
+
   const payload = JSON.parse(fs.readFileSync(payloadPath, "utf8"));
   fs.rmSync(payloadPath, { force: true });
 
@@ -117,28 +131,70 @@ function runWorker(payloadPath) {
       cwd: os.tmpdir(), // 프로젝트 설정·hook을 읽지 않도록
       env: { ...env, WORKLOG_CHILD: "1" },
       stdio: ["pipe", "pipe", "pipe"],
+      detached: true, // 자식의 자식까지 한 프로세스 그룹으로 묶어 한 번에 종료하기 위해
     },
   );
+  // 프로세스 그룹 전체 종료 (claude가 띄운 하위 프로세스까지)
+  const killTree = () => {
+    try {
+      process.kill(-child.pid, "SIGKILL");
+    } catch {
+      /* 이미 종료됨 */
+    }
+  };
+
   let out = "";
   let err = "";
+  let done = false;
+  const finish = (msg) => {
+    if (done) return;
+    done = true;
+    clearTimeout(timer);
+    if (msg) debug(msg);
+  };
+
+  const timer = setTimeout(() => {
+    finish(`summarize timed out after ${TIMEOUT_MS}ms: ${payload.repo} ${payload.sessionId}`);
+    killTree();
+    process.exit(0);
+  }, TIMEOUT_MS);
+
+  child.on("error", (e) => {
+    finish(`summarize spawn error: ${e.message} (WORKLOG_CLAUDE_BIN=${CLAUDE_BIN})`);
+    process.exit(0);
+  });
   child.stdout.on("data", (d) => (out += d));
   child.stderr.on("data", (d) => (err += d));
+  child.stdin.on("error", () => {}); // 자식이 먼저 죽어도 EPIPE로 죽지 않게
   child.stdin.end(PROMPT + payload.dialogue);
 
-  child.on("close", (code) => {
-    const summary = out.trim();
-    if (code !== 0) return debug(`summarize failed (${code}): ${err.slice(0, 300)}`);
-    if (!summary || summary === "SKIP") return debug(`skip ${payload.repo} ${payload.sessionId}`);
+  // close가 아니라 exit을 기준으로 한다: 하위 프로세스가 파이프를 쥐고 있어도 기다리지 않는다
+  child.on("exit", (code) => {
+    if (done) return;
+    // 출력이 버퍼에 남아 있을 수 있어 아주 잠깐 기다린 뒤 정리
+    setTimeout(() => {
+      killTree();
+      const summary = out.trim();
+      if (code !== 0) {
+        finish(`summarize failed (${code}): ${err.slice(0, 300)}`);
+        process.exit(0);
+      }
+      if (!summary || summary === "SKIP") {
+        finish(`skip ${payload.repo} ${payload.sessionId}`);
+        process.exit(0);
+      }
 
-    const now = new Date();
-    const day = now.toLocaleDateString("sv-SE"); // YYYY-MM-DD (로컬 시간)
-    const time = now.toTimeString().slice(0, 5);
-    const file = path.join(LOG_DIR, `${day}.md`);
-    const header = fs.existsSync(file) ? "" : `# ${day}\n`;
-    const entry = `${header}\n## ${time} · ${payload.repo}\n<!-- session: ${payload.sessionId} -->\n\n${summary}\n`;
-    fs.mkdirSync(LOG_DIR, { recursive: true });
-    fs.appendFileSync(file, entry);
-    debug(`logged ${payload.repo} → ${file}`);
+      const now = new Date();
+      const day = now.toLocaleDateString("sv-SE"); // YYYY-MM-DD (로컬 시간)
+      const time = now.toTimeString().slice(0, 5);
+      const file = path.join(LOG_DIR, `${day}.md`);
+      const header = fs.existsSync(file) ? "" : `# ${day}\n`;
+      const entry = `${header}\n## ${time} · ${payload.repo}\n<!-- session: ${payload.sessionId} -->\n\n${summary}\n`;
+      fs.mkdirSync(LOG_DIR, { recursive: true });
+      fs.appendFileSync(file, entry);
+      finish(`logged ${payload.repo} → ${file}`);
+      process.exit(0);
+    }, 200);
   });
 }
 
@@ -146,8 +202,13 @@ function runHook() {
   if (env.WORKLOG_CHILD || env.WORKLOG_DISABLE === "1") return;
 
   let input = "";
+  const giveUp = setTimeout(() => {
+    debug("hook: stdin not closed, giving up");
+    process.exit(0);
+  }, STDIN_TIMEOUT_MS);
   process.stdin.on("data", (d) => (input += d));
   process.stdin.on("end", () => {
+    clearTimeout(giveUp);
     try {
       const { session_id: sessionId, transcript_path: transcriptPath, cwd } = JSON.parse(input || "{}");
       if (!transcriptPath || !fs.existsSync(transcriptPath)) return;
