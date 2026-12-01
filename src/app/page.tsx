@@ -85,32 +85,38 @@ export default function Home() {
             </Section>
 
             <Section title="Work">
-              <ul className="space-y-3 sm:space-y-2">
+              <ul className="space-y-6">
                 {work.map((item) => (
-                  <li
-                    key={item.id}
-                    className="flex items-baseline justify-between gap-6"
-                  >
-                    <span className="text-copy-16 text-gray-1000">
-                      {item.companyUrl ? (
-                        <a
-                          href={item.companyUrl}
-                          className="link"
-                          {...external}
-                        >
-                          {item.company}
-                        </a>
-                      ) : (
-                        item.company
-                      )}
-                      <span className="hidden text-gray-900 sm:inline"> · </span>
-                      <span className="block text-copy-14 text-gray-900 sm:inline sm:text-copy-16">
-                        {item.role}
+                  <li key={item.id}>
+                    <div className="flex items-baseline justify-between gap-6">
+                      <span className="text-copy-16 text-gray-1000">
+                        {item.companyUrl ? (
+                          <a
+                            href={item.companyUrl}
+                            className="link"
+                            {...external}
+                          >
+                            {item.company}
+                          </a>
+                        ) : (
+                          item.company
+                        )}
+                        <span className="hidden text-gray-900 sm:inline"> · </span>
+                        <span className="block text-copy-14 text-gray-900 sm:inline sm:text-copy-16">
+                          {item.role}
+                        </span>
                       </span>
-                    </span>
-                    <span className="shrink-0 text-label-13 text-gray-900">
-                      {item.period}
-                    </span>
+                      <span className="shrink-0 text-label-13 text-gray-900">
+                        {item.period}
+                      </span>
+                    </div>
+                    {item.highlights && (
+                      <ul className="mt-2 list-disc space-y-1 pl-5 text-copy-14 text-gray-900 marker:text-gray-700">
+                        {item.highlights.map((line) => (
+                          <li key={line}>{line}</li>
+                        ))}
+                      </ul>
+                    )}
                   </li>
                 ))}
               </ul>
