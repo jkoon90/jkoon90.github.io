@@ -15,6 +15,14 @@ export interface PostMeta {
   tags: string[];
   draft: boolean;
   readingMinutes: number;
+  /** 이 글의 바탕이 된 작업 로그 (tools/worklog 로 자동 기록) */
+  sources?: PostSources;
+}
+
+export interface PostSources {
+  logs: number;
+  from: string;
+  to: string;
 }
 
 export interface Post extends PostMeta {
@@ -34,6 +42,18 @@ function toDateString(value: unknown, field: string, file: string): string {
     return value;
   }
   throw new Error(`[posts] ${file}: '${field}'는 YYYY-MM-DD 형식이어야 합니다.`);
+}
+
+function readSources(value: unknown, file: string): PostSources | undefined {
+  if (value == null) return undefined;
+  const v = value as Record<string, unknown>;
+  const logs = Number(v.logs);
+  if (!Number.isInteger(logs) || logs < 1) {
+    throw new Error(`[posts] ${file}: 'sources.logs'는 1 이상의 정수여야 합니다.`);
+  }
+  const from = toDateString(v.from, "sources.from", file);
+  const to = v.to ? toDateString(v.to, "sources.to", file) : from;
+  return { logs, from, to };
 }
 
 function readPost(fileName: string): Post {
@@ -64,6 +84,7 @@ function readPost(fileName: string): Post {
       : undefined,
     tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
     draft: data.draft === true,
+    sources: readSources(data.sources, fileName),
     readingMinutes: Math.max(1, Math.round(readingTime(content).minutes)),
     content,
   };

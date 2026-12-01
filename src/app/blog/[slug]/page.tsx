@@ -8,6 +8,7 @@ import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypePrettyCode from "rehype-pretty-code";
 import { mdxComponents } from "@/components/mdx-components";
+import { PostSourcesNote } from "@/components/post-sources";
 import { formatDate, getAllPosts, getPost } from "@/lib/posts";
 import { absoluteUrl, site } from "@/lib/site";
 
@@ -118,6 +119,7 @@ export default async function PostPage({ params }: Params) {
             </p>
           </header>
           <div className="article">{content}</div>
+          {post.sources && <PostSourcesNote sources={post.sources} />}
         </article>
       </main>
     </Column>
