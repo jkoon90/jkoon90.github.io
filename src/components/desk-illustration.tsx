@@ -6,9 +6,9 @@
 export function DeskIllustration() {
   return (
     <svg
-      viewBox="0 0 320 400"
+      viewBox="0 0 320 420"
       role="img"
-      aria-label="창밖으로 남산타워가 보이는 서울의 작업 책상. 노트북, 커피, 아이의 장난감 블록과 가족 그림이 놓여 있다."
+      aria-label="창밖으로 남산타워가 보이는 서울의 작업 책상. 노트북, 커피, 아이의 장난감 블록과 가족 그림이 놓여 있고, 책상 밑에는 장난감 자동차와 공, 책이 있다."
       className="h-auto w-full"
     >
       {/* 창문과 바깥 풍경 */}
@@ -47,10 +47,48 @@ export function DeskIllustration() {
         </g>
       </g>
 
-      {/* 책상 */}
+      {/* 바닥과 러그 */}
+      <rect x="0" y="392" width="320" height="28" className="fill-gray-100" />
+      <ellipse cx="170" cy="397" rx="118" ry="9" className="fill-gray-300" />
+
+      {/* 책상, 서랍장 */}
       <rect x="0" y="300" width="320" height="10" rx="2" className="fill-gray-700" />
-      <rect x="20" y="310" width="8" height="90" className="fill-gray-600" />
-      <rect x="292" y="310" width="8" height="90" className="fill-gray-600" />
+      <rect x="292" y="310" width="8" height="82" className="fill-gray-600" />
+      <rect x="22" y="310" width="62" height="82" rx="2" className="fill-gray-500" />
+      <g className="fill-gray-600">
+        <rect x="22" y="336" width="62" height="1.5" />
+        <rect x="22" y="363" width="62" height="1.5" />
+      </g>
+      <g className="fill-gray-700">
+        <rect x="49" y="321" width="8" height="2.5" rx="1.25" />
+        <rect x="49" y="348" width="8" height="2.5" rx="1.25" />
+        <rect x="49" y="375" width="8" height="2.5" rx="1.25" />
+      </g>
+
+      {/* 노트북 충전 케이블과 멀티탭 */}
+      <path d="M186 310 C 190 345, 236 345, 244 380" fill="none" strokeWidth="2" strokeLinecap="round" className="stroke-gray-600" />
+      <rect x="230" y="380" width="40" height="10" rx="3" className="fill-gray-600" />
+      <g className="fill-gray-800">
+        <circle cx="244" cy="385" r="1.5" />
+        <circle cx="253" cy="385" r="1.5" />
+        <circle cx="262" cy="385" r="1.5" />
+      </g>
+
+      {/* 책 더미 */}
+      <rect x="100" y="381" width="46" height="11" rx="1.5" className="fill-gray-600" />
+      <rect x="104" y="372" width="38" height="9" rx="1.5" className="fill-gray-400" />
+      <rect x="99" y="364" width="42" height="8" rx="1.5" className="fill-gray-500" />
+
+      {/* 장난감 자동차와 공 */}
+      <path d="M176 384 L181 376 L194 376 L199 384 Z" className="fill-gray-700" />
+      <rect x="170" y="383" width="34" height="9" rx="3" className="fill-gray-700" />
+      <rect x="183" y="378" width="9" height="5" rx="1" className="fill-gray-300" />
+      <g className="fill-gray-900">
+        <circle cx="178" cy="393" r="3.5" />
+        <circle cx="196" cy="393" r="3.5" />
+      </g>
+      <circle cx="157" cy="385" r="7" className="fill-gray-400" />
+      <path d="M150.5 383 Q157 388 163.5 383" fill="none" strokeWidth="1.25" className="stroke-gray-600" />
 
       {/* 아이 장난감 블록 */}
       <rect x="28" y="284" width="18" height="16" rx="1.5" className="fill-gray-400" />
