@@ -29,9 +29,6 @@
   --accent-subtle: #e9f2fe;
   --highlight: #fff4c2;
 
-  /* 일러스트 전용 포인트 색 (UI에는 쓰지 않는다) */
-  --illustration-warm: #f2a53a;
-
   color-scheme: light;
 }
 
@@ -57,8 +54,6 @@
     --accent-subtle: #0f2440;
     --highlight: #3a3212;
 
-    --illustration-warm: #c98a2e;
-
     color-scheme: dark;
   }
 }
@@ -82,7 +77,6 @@
   --color-article: var(--text-article);
   --color-accent: var(--accent);
   --color-accent-subtle: var(--accent-subtle);
-  --color-warm: var(--illustration-warm);
 
   /* 레이아웃 폭: max-w-content(본문 한 컬럼), max-w-wide(홈 데스크톱: 본문 + 일러스트) */
   --container-content: 40rem;

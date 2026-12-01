@@ -34,7 +34,6 @@ description: jkoon90.github.io의 스타일·레이아웃·컴포넌트를 만�
 | `gray-1000` | 기본 텍스트, 제목 |
 | `article` | 블로그 본문 장문 (1000보다 한 단계 부드러움) |
 | `accent`, `accent-subtle` | 포커스 링, 코드 하이라이트 줄. **장식용으로 쓰지 않는다** |
-| `warm` | 일러스트 전용 포인트 색 (창밖의 해). UI 요소에는 쓰지 않는다 |
 
 값을 바꿀 때는 `:root`(라이트)와 `@media (prefers-color-scheme: dark)` 블록을 **같이** 고친다. 단계 의미(배경 → 보더 → 텍스트)가 뒤집히면 안 된다.
 
@@ -69,14 +68,13 @@ description: jkoon90.github.io의 스타일·레이아웃·컴포넌트를 만�
 - **홈 섹션:** `components/section.tsx` 재사용
 - **새 외부 링크:** `target="_blank" rel="noopener noreferrer"`
 
-### 일러스트 (`components/desk-illustration.tsx`)
+### 일러스트 (`components/profile-illustration.tsx`)
 
-- 평면 색면 SVG. 그림자·그라데이션·외곽선 효과 없이 회색 면의 단계로 깊이를 만든다.
-- 색은 `fill-*` / `stroke-*` 토큰 유틸리티만 쓴다. 일러스트 안에서는 `gray-100`–`800`을 면 색으로 써도 된다 (UI 용도 구분은 적용하지 않음).
-- 포인트 색은 `fill-warm` **한 곳만**.
-- 그리는 것: 서울이 보이는 창(남산타워, 빌딩), 작업 책상(노트북·커피·화분), 가족의 흔적(아이 블록, 창에 붙은 가족 그림). 실제 인물은 그리지 않는다.
-- `role="img"`와 한국어 `aria-label`을 유지한다.
-- 수정한 뒤에는 라이트·다크 두 모드에서 면들이 서로 구분되는지 스크린샷으로 확인한다.
+- 이미지: `public/images/profile-illustration.webp` (원본 768×1376, 흑백 선화 + 주인공 한 명만 채색). 교체할 때도 WebP로 변환해 300KB 이하로 둔다.
+- `next/image`로 넣고 `width`·`height`를 원본 비율대로 지정한다. 한국어 `alt`를 유지한다.
+- 테두리는 `border-gray-400`(다크 `gray-600`), 모서리 `rounded-lg`.
+- **다크 모드에서 `invert`를 쓰지 않는다.** 인물의 피부·머리색까지 뒤집힌다 (`hue-rotate`로도 복구 안 됨). 원본을 그대로 두고 `dark:brightness-90`으로 눈부심만 줄인다.
+- 홈 데스크톱(`lg` 이상)에서만 보인다. 블로그 페이지에는 넣지 않는다.
 
 ## 금지 (자동 검사됨)
 

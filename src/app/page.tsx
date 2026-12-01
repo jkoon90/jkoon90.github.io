@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Column } from "@/components/column";
-import { DeskIllustration } from "@/components/desk-illustration";
+import { ProfileIllustration } from "@/components/profile-illustration";
 import { PostList } from "@/components/post-list";
 import { Section } from "@/components/section";
 import { projects, work } from "@/content/portfolio";
@@ -109,7 +109,7 @@ export default function Home() {
         </main>
       </Column>
       <aside className="hidden w-full max-w-aside shrink-0 lg:sticky lg:top-24 lg:block">
-        <DeskIllustration />
+        <ProfileIllustration />
       </aside>
     </div>
   );
