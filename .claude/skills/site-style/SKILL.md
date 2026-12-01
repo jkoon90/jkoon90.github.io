@@ -34,6 +34,7 @@ description: jkoon90.github.io의 스타일·레이아웃·컴포넌트를 만�
 | `gray-1000` | 기본 텍스트, 제목 |
 | `article` | 블로그 본문 장문 (1000보다 한 단계 부드러움) |
 | `accent`, `accent-subtle` | 포커스 링, 코드 하이라이트 줄. **장식용으로 쓰지 않는다** |
+| `warm` | 일러스트 전용 포인트 색 (창밖의 해). UI 요소에는 쓰지 않는다 |
 
 값을 바꿀 때는 `:root`(라이트)와 `@media (prefers-color-scheme: dark)` 블록을 **같이** 고친다. 단계 의미(배경 → 보더 → 텍스트)가 뒤집히면 안 된다.
 
@@ -54,7 +55,9 @@ description: jkoon90.github.io의 스타일·레이아웃·컴포넌트를 만�
 
 ### 레이아웃
 
-- 모든 페이지는 `max-w-content`(40rem) 한 컬럼, 좌측 정렬, 좌우 `px-6`. layout.tsx에서 이미 감싸고 있다.
+- layout.tsx는 `max-w-wide`(64rem) 바깥 틀만 잡는다. 각 페이지는 `<Column>`(`components/column.tsx`)으로 본문을 감싼다. `max-w-content`(40rem) 한 컬럼 + 푸터.
+- 홈만 데스크톱(`lg` 이상)에서 2단이다. 왼쪽은 `<Column align="start">`, 오른쪽은 `max-w-aside`(18rem) 일러스트이고 `lg:sticky`. 모바일·태블릿에서는 일러스트를 숨긴다.
+- 블로그 목록·글 페이지에는 일러스트를 넣지 않는다. 읽기에 방해된다.
 - 간격은 Tailwind 기본 스케일(4px 단위)만 쓴다. 홈 섹션 사이 `space-y-14`, 섹션 제목과 내용 사이 `mb-3`.
 - 반응형 분기는 최소화한다. 한 컬럼이라 대부분 필요 없다.
 
@@ -65,6 +68,15 @@ description: jkoon90.github.io의 스타일·레이아웃·컴포넌트를 만�
 - **목록 한 줄 (제목 ··· 날짜):** `components/post-list.tsx` 재사용
 - **홈 섹션:** `components/section.tsx` 재사용
 - **새 외부 링크:** `target="_blank" rel="noopener noreferrer"`
+
+### 일러스트 (`components/desk-illustration.tsx`)
+
+- 평면 색면 SVG. 그림자·그라데이션·외곽선 효과 없이 회색 면의 단계로 깊이를 만든다.
+- 색은 `fill-*` / `stroke-*` 토큰 유틸리티만 쓴다. 일러스트 안에서는 `gray-100`–`800`을 면 색으로 써도 된다 (UI 용도 구분은 적용하지 않음).
+- 포인트 색은 `fill-warm` **한 곳만**.
+- 그리는 것: 서울이 보이는 창(남산타워, 빌딩), 작업 책상(노트북·커피·화분), 가족의 흔적(아이 블록, 창에 붙은 가족 그림). 실제 인물은 그리지 않는다.
+- `role="img"`와 한국어 `aria-label`을 유지한다.
+- 수정한 뒤에는 라이트·다크 두 모드에서 면들이 서로 구분되는지 스크린샷으로 확인한다.
 
 ## 금지 (자동 검사됨)
 

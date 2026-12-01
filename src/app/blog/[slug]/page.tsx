@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Column } from "@/components/column";
 import { notFound } from "next/navigation";
 import { compileMDX } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
@@ -90,30 +91,35 @@ export default async function PostPage({ params }: Params) {
   };
 
   return (
-    <main>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
-      <Link href="/blog/" className="text-label-14 text-gray-900 hover:text-gray-1000">
-        ← Writing
-      </Link>
-      <article className="mt-8">
-        <header className="mb-10">
-          <h1 className="text-heading-32 text-gray-1000">{post.title}</h1>
-          <p className="mt-3 text-label-13 text-gray-900">
-            <time dateTime={post.date}>{formatDate(post.date)}</time>
-            {post.updated && <> · 수정 {formatDate(post.updated)}</>}
-            {" · "}
-            {post.readingMinutes}분
-            {post.tags.length > 0 && <> · {post.tags.join(", ")}</>}
-            {post.draft && <> · draft</>}
-          </p>
-        </header>
-        <div className="article">{content}</div>
-      </article>
-    </main>
+    <Column>
+      <main>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
+        <Link
+          href="/blog/"
+          className="text-label-14 text-gray-900 hover:text-gray-1000"
+        >
+          ← Writing
+        </Link>
+        <article className="mt-8">
+          <header className="mb-10">
+            <h1 className="text-heading-32 text-gray-1000">{post.title}</h1>
+            <p className="mt-3 text-label-13 text-gray-900">
+              <time dateTime={post.date}>{formatDate(post.date)}</time>
+              {post.updated && <> · 수정 {formatDate(post.updated)}</>}
+              {" · "}
+              {post.readingMinutes}분
+              {post.tags.length > 0 && <> · {post.tags.join(", ")}</>}
+              {post.draft && <> · draft</>}
+            </p>
+          </header>
+          <div className="article">{content}</div>
+        </article>
+      </main>
+    </Column>
   );
 }
