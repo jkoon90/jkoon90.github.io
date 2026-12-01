@@ -1,0 +1,65 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme inline {
+  --color-background: #0f0f1a;
+  --color-foreground: #e0e0e0;
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* 블로그 본문 */
+.prose-post {
+  --tw-prose-invert-body: #d4d4dc;
+  --tw-prose-invert-links: #a5a0ff;
+  --tw-prose-invert-code: #e0e0e0;
+  line-height: 1.85;
+  word-break: keep-all;
+}
+.prose-post :where(h2, h3) a {
+  text-decoration: none;
+  color: inherit;
+}
+.prose-post :where(code):not(pre code) {
+  background: rgba(108, 99, 255, 0.15);
+  padding: 0.15em 0.4em;
+  border-radius: 0.375rem;
+  font-weight: 500;
+}
+.prose-post :where(code):not(pre code)::before,
+.prose-post :where(code):not(pre code)::after {
+  content: none;
+}
+.prose-post pre {
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 0.75rem;
+  padding: 1rem 0;
+}
+.prose-post pre code {
+  display: grid;
+}
+.prose-post [data-line] {
+  padding: 0 1.25rem;
+}
+.prose-post [data-highlighted-line] {
+  background: rgba(108, 99, 255, 0.18);
+}
+.prose-post [data-rehype-pretty-code-title] {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: #8888a0;
+  margin-bottom: -0.5rem;
+}
