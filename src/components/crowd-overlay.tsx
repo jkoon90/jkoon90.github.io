@@ -2,6 +2,7 @@
 
 import {
   type KeyboardEvent,
+  type MouseEvent,
   useCallback,
   useEffect,
   useReducer,
@@ -53,6 +54,7 @@ export function CrowdOverlay() {
   const [hovered, setHovered] = useState<string | null>(null);
   const [hasOpened, setHasOpened] = useState(false);
   const bag = useRef<{ next(): string } | null>(null);
+  const lastHit = useRef<SVGElement | null>(null);
 
   const typing = state.text !== null && state.shown < state.text.length;
 
@@ -105,10 +107,14 @@ export function CrowdOverlay() {
       onPointerLeave: () => setHovered((current) => (current === id ? null : current)),
       onFocus: () => setHovered(id),
       onBlur: () => setHovered((current) => (current === id ? null : current)),
-      onClick: () => activate(id, name),
+      onClick: (event: MouseEvent<SVGElement>) => {
+        lastHit.current = event.currentTarget;
+        activate(id, name);
+      },
       onKeyDown: (event: KeyboardEvent<SVGElement>) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
+          lastHit.current = event.currentTarget;
           activate(id, name);
         }
       },
@@ -189,7 +195,10 @@ export function CrowdOverlay() {
             onAdvance={() => {
               if (typing) dispatch({ type: "skip" });
             }}
-            onClose={() => dispatch({ type: "close" })}
+            onClose={() => {
+              dispatch({ type: "close" });
+              lastHit.current?.focus();
+            }}
           />
         ) : (
           !hasOpened && (

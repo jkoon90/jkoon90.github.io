@@ -33,6 +33,9 @@ jobs:
       - name: Check design tokens
         run: npm run check:style
 
+      - name: Run tests
+        run: npm test
+
       - name: Build
         run: npm run build
 
