@@ -25,7 +25,7 @@ export function CrowdDialog({
       className="cursor-pointer border-2 border-gray-1000 bg-background-1 px-5 pt-3 pb-4"
     >
       <div className="flex items-center justify-between gap-4">
-        <p className="text-label-14 font-semibold text-gray-1000">{speaker}</p>
+        <p className="text-label-14 text-gray-900">{speaker}</p>
         <button
           type="button"
           aria-label="닫기"
