@@ -10,9 +10,9 @@ export const site = {
     "LLM 스트리밍 UI, MCP·에이전트 툴링, AI 네이티브 개발 워크플로우, 프로덕션 프론트엔드에 대한 기록",
   locale: "ko_KR",
   github: "https://github.com/jkoon90",
-  // TODO: 채워 넣기
+  // TODO: 이메일 채워 넣기
   email: "",
-  linkedin: "",
+  linkedin: "https://www.linkedin.com/in/junkyung-bae-73036a96/",
 } as const;
 
 export function absoluteUrl(path = "/") {

@@ -35,14 +35,38 @@ export const projects: Project[] = [
   },
 ];
 
+// 출처: LinkedIn 경력 (2026-12 기준)
 export const work: Work[] = [
   {
     id: "cryptoquant",
     company: "CryptoQuant",
     companyUrl: "https://cryptoquant.com",
-    role: "Frontend Engineer",
-    // TODO: 입사 연도 채워 넣기 (예: "2021 – 현재")
-    period: "재직 중",
+    role: "Frontend Web Developer",
+    period: "2020.09 – 현재",
   },
-  // TODO: 이전 경력 추가
+  {
+    id: "coinone",
+    company: "코인원",
+    companyUrl: "https://coinone.co.kr",
+    role: "Frontend Web Developer",
+    period: "2020.05 – 2020.09",
+  },
+  {
+    id: "bitholla",
+    company: "bitHolla",
+    role: "Frontend Developer",
+    period: "2019.08 – 2020.05",
+  },
+  {
+    id: "fiftybridge",
+    company: "피프티브릿지",
+    role: "Frontend Developer",
+    period: "2017.11 – 2019.07",
+  },
+  {
+    id: "nemoux",
+    company: "NEMOUX",
+    role: "Frontend Developer",
+    period: "2017.02 – 2017.08",
+  },
 ];
