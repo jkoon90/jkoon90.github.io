@@ -4,10 +4,10 @@ import { SectionHeader } from "@/components/ui/section-header";
 import { useFadeIn } from "@/lib/hooks";
 
 const info = [
-  { label: "Name", value: "Junkyung" },
-  { label: "Role", value: "Frontend Developer" },
+  { label: "Name", value: "배준경 (Junkyung Bae)" },
+  { label: "Role", value: "Frontend Engineer @ CryptoQuant" },
   { label: "GitHub", value: "jkoon90" },
-  { label: "Focus", value: "React, TypeScript" },
+  { label: "Focus", value: "LLM UI, MCP, AI-native workflow" },
 ];
 
 export function About() {
@@ -25,14 +25,12 @@ export function About() {
         <div className="grid md:grid-cols-2 gap-12">
           <div className="text-[#e0e0e0] leading-relaxed space-y-4">
             <p>
-              안녕하세요! 저는 프론트엔드 개발자 Junkyung입니다. TypeScript와
-              JavaScript를 기반으로 React, Next.js 생태계에서 퍼포먼스 높고
-              아름다운 웹 애플리케이션을 만들고 있습니다.
+              온체인 데이터 분석 플랫폼 CryptoQuant에서 프론트엔드를 맡고
+              있습니다. 최근에는 LLM 응답을 스트리밍으로 보여주는 UI 인프라,
+              데이터를 AI 에이전트에 연결하는 MCP 서버, 팀 전체가 쓰는 AI 네이티브
+              개발 워크플로우를 만들고 있습니다.
             </p>
-            <p>
-              깔끔하고 확장 가능한 코드, 직관적인 사용자 경험에 집중하며, 항상
-              새로운 프론트엔드 기술을 탐구하고 배우고 있습니다.
-            </p>
+            {/* TODO: 일하는 방식·가치관을 한두 문장으로 직접 추가 */}
           </div>
           <div className="space-y-4">
             {info.map((item) => (

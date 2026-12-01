@@ -2,11 +2,10 @@
 
 import { SectionHeader } from "@/components/ui/section-header";
 import { useFadeIn } from "@/lib/hooks";
-import { usePortfolioStore } from "@/store/portfolio";
+import { experiences } from "@/content/portfolio";
 
 export function Experience() {
   const { ref, isVisible } = useFadeIn();
-  const experiences = usePortfolioStore((s) => s.experiences);
 
   return (
     <section id="experience" className="py-24 px-6">

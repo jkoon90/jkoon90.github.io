@@ -4,11 +4,10 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { SectionHeader } from "@/components/ui/section-header";
 import { useFadeIn } from "@/lib/hooks";
-import { usePortfolioStore } from "@/store/portfolio";
+import { skillCategories } from "@/content/portfolio";
 
 export function Skills() {
   const { ref, isVisible } = useFadeIn();
-  const skillCategories = usePortfolioStore((s) => s.skillCategories);
 
   return (
     <section id="skills" className="py-24 px-6">

@@ -10,15 +10,15 @@ export function Hero() {
     >
       <div>
         <h1 className="text-4xl md:text-6xl font-bold text-white mb-4">
-          Hi, I&apos;m <span className="text-[#6c63ff]">Junkyung</span>
+          안녕하세요, <span className="text-[#6c63ff]">배준경</span>입니다
         </h1>
         <p className="text-xl md:text-2xl text-[#00d4aa] font-semibold mb-6">
-          Frontend Developer
+          Frontend Engineer · LLM UI &amp; AI Tooling
         </p>
         <p className="text-[#8888a0] max-w-xl mx-auto mb-10 leading-relaxed">
-          Interactive하고 접근성 높은 사용자 인터페이스를 만드는 것을 좋아하는
-          프론트엔드 개발자입니다. 복잡한 문제를 우아하고 유지보수하기 쉬운
-          코드로 풀어냅니다.
+          LLM 출력과 프로덕션 UI가 만나는 지점에서 일합니다. TypeScript와
+          Next.js로 스트리밍 인터페이스, 에이전트 툴링, AI 네이티브 개발
+          워크플로우를 만들고 모델의 출력을 실제 제품으로 연결합니다.
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Button

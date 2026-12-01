@@ -4,11 +4,10 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { SectionHeader } from "@/components/ui/section-header";
 import { useFadeIn } from "@/lib/hooks";
-import { usePortfolioStore } from "@/store/portfolio";
+import { projects } from "@/content/portfolio";
 
 export function Projects() {
   const { ref, isVisible } = useFadeIn();
-  const projects = usePortfolioStore((s) => s.projects);
 
   return (
     <section id="projects" className="py-24 px-6">
@@ -31,7 +30,18 @@ export function Projects() {
               </div>
               <CardContent className="pt-5">
                 <h3 className="text-xl font-bold text-white mb-2">
-                  {project.title}
+                  {project.href ? (
+                    <a
+                      href={project.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-[#a5a0ff] transition-colors"
+                    >
+                      {project.title} ↗
+                    </a>
+                  ) : (
+                    project.title
+                  )}
                 </h3>
                 <p className="text-[#8888a0] text-sm mb-4 leading-relaxed">
                   {project.description}
