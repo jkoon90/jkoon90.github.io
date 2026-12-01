@@ -67,7 +67,7 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <div className="mx-auto max-w-wide px-6 pt-16 pb-12 md:pt-24">
+        <div className="px-6 pt-16 pb-12 md:pt-24">
           {children}
         </div>
       </body>

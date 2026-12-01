@@ -78,10 +78,8 @@
   --color-accent: var(--accent);
   --color-accent-subtle: var(--accent-subtle);
 
-  /* 레이아웃 폭: max-w-content(본문 한 컬럼), max-w-wide(홈 데스크톱: 본문 + 일러스트) */
+  /* 레이아웃 폭: max-w-content(본문 한 컬럼) */
   --container-content: 40rem;
-  --container-wide: 64rem;
-  --container-aside: 18rem;
 }
 
 /* ── Typography (Geist 명명 규칙: heading / label / copy + 픽셀 크기) ── */
