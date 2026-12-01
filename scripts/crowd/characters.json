@@ -10,72 +10,56 @@
     "hair-gray": "#a9a39b",
     "blue": "#8ea7c6",
     "sage": "#a7bf9b",
-    "sand": "#dcc398"
+    "sand": "#dcc398",
+    "rose": "#cfa0a0",
+    "lavender": "#a9a3cc",
+    "teal": "#86aaa5"
   },
   "protagonist": {
-    "bbox": [462, 594, 140, 240],
+    "bbox": [467, 594, 135, 240],
     "hit": { "cx": 535, "cy": 690, "rx": 62, "ry": 92 }
   },
   "characters": [
     {
       "id": "c01",
       "name": "윌",
-      "bbox": [198, 348, 84, 134],
-      "hit": { "cx": 240, "cy": 400, "rx": 36, "ry": 50 },
+      "bbox": [198, 348, 84, 159],
+      "hit": { "cx": 238, "cy": 410, "rx": 36, "ry": 55 },
       "walls": [
         [204, 406, 204, 420]
       ],
       "fills": [
         { "seed": [250, 405], "color": "skin" },
-        { "seed": [225, 375], "color": "hair-brown" }
+        { "seed": [225, 375], "color": "hair-brown" },
+        { "seed": [233, 472], "color": "blue" },
+        { "seed": [229, 439], "color": "blue" },
+        { "seed": [251, 438], "color": "blue" }
       ]
     },
     {
       "id": "c02",
-      "name": "루카스",
-      "bbox": [314, 344, 84, 156],
-      "hit": { "cx": 355, "cy": 410, "rx": 38, "ry": 62 },
+      "name": "더스틴",
+      "bbox": [314, 344, 84, 184],
+      "hit": { "cx": 355, "cy": 415, "rx": 38, "ry": 65 },
       "fills": [
         { "seed": [340, 410], "color": "skin-tan" },
-        { "seed": [355, 465], "color": "sand" }
+        { "seed": [355, 467], "color": "sand" }
       ]
     },
     {
       "id": "c03",
       "name": "일레븐",
-      "bbox": [410, 345, 78, 96],
-      "hit": { "cx": 450, "cy": 392, "rx": 36, "ry": 48 },
+      "bbox": [410, 345, 70, 170],
+      "hit": { "cx": 447, "cy": 410, "rx": 32, "ry": 60 },
       "fills": [
-        { "seed": [455, 405], "color": "skin" }
+        { "seed": [455, 405], "color": "skin" },
+        { "seed": [444, 459], "color": "rose" }
       ]
     },
     {
       "id": "c04",
-      "name": "스티브",
-      "bbox": [212, 482, 76, 82],
-      "hit": { "cx": 250, "cy": 523, "rx": 36, "ry": 40 },
-      "fills": [
-        { "seed": [260, 545], "color": "skin-warm" },
-        { "seed": [250, 498], "color": "hair-chestnut" }
-      ]
-    },
-    {
-      "id": "c05",
-      "name": "낸시",
-      "bbox": [332, 500, 92, 104],
-      "hit": { "cx": 378, "cy": 550, "rx": 44, "ry": 52 },
-      "walls": [
-        [366, 566, 375, 567]
-      ],
-      "fills": [
-        { "seed": [385, 550], "color": "skin" },
-        { "seed": [380, 585], "color": "skin" }
-      ]
-    },
-    {
-      "id": "c06",
       "name": "호퍼",
-      "bbox": [476, 486, 78, 108],
+      "bbox": [480, 486, 74, 108],
       "hit": { "cx": 515, "cy": 540, "rx": 36, "ry": 52 },
       "walls": [
         [525, 495, 550, 506],
@@ -92,9 +76,34 @@
       ]
     },
     {
+      "id": "c05",
+      "name": "스티브",
+      "bbox": [198, 559, 82, 102],
+      "hit": { "cx": 235, "cy": 605, "rx": 34, "ry": 45 },
+      "fills": [
+        { "seed": [234, 609], "color": "skin-warm" },
+        { "seed": [222, 577], "color": "hair-chestnut" }
+      ]
+    },
+    {
+      "id": "c06",
+      "name": "루카스",
+      "bbox": [378, 628, 88, 226],
+      "hit": { "cx": 425, "cy": 700, "rx": 36, "ry": 70 },
+      "walls": [
+        [399, 646, 410, 638]
+      ],
+      "fills": [
+        { "seed": [430, 700], "color": "skin-warm" },
+        { "seed": [425, 650], "color": "hair-brown" },
+        { "seed": [412, 782], "color": "lavender" },
+        { "seed": [444, 768], "color": "lavender" }
+      ]
+    },
+    {
       "id": "c07",
       "name": "맥스",
-      "bbox": [226, 662, 90, 182],
+      "bbox": [224, 662, 92, 182],
       "hit": { "cx": 270, "cy": 745, "rx": 42, "ry": 80 },
       "walls": [
         [276, 781, 268, 791]
@@ -109,30 +118,20 @@
     },
     {
       "id": "c08",
-      "name": "조너선",
-      "bbox": [388, 628, 72, 124],
-      "hit": { "cx": 425, "cy": 688, "rx": 34, "ry": 58 },
+      "name": "로빈",
+      "bbox": [196, 850, 90, 110],
+      "hit": { "cx": 232, "cy": 900, "rx": 34, "ry": 48 },
       "walls": [
-        [399, 646, 410, 638]
+        [244, 951, 250, 956]
       ],
       "fills": [
-        { "seed": [430, 700], "color": "skin-warm" },
-        { "seed": [425, 650], "color": "hair-brown" }
+        { "seed": [234, 898], "color": "skin" },
+        { "seed": [216, 934], "color": "rose" },
+        { "seed": [255, 935], "color": "rose" }
       ]
     },
     {
       "id": "c09",
-      "name": "로빈",
-      "bbox": [316, 752, 84, 93],
-      "hit": { "cx": 360, "cy": 790, "rx": 38, "ry": 42 },
-      "fills": [
-        { "seed": [360, 795], "color": "skin" },
-        { "seed": [360, 772], "color": "skin" },
-        { "seed": [386, 772], "color": "skin" }
-      ]
-    },
-    {
-      "id": "c10",
       "name": "마이크",
       "bbox": [296, 845, 79, 187],
       "hit": { "cx": 335, "cy": 900, "rx": 36, "ry": 58 },
@@ -145,25 +144,13 @@
       ]
     },
     {
-      "id": "c11",
-      "name": "더스틴",
-      "bbox": [375, 938, 71, 94],
-      "hit": { "cx": 408, "cy": 985, "rx": 34, "ry": 45 },
-      "walls": [
-        [429, 968, 441, 955]
-      ],
+      "id": "c10",
+      "name": "낸시",
+      "bbox": [418, 866, 55, 136],
+      "hit": { "cx": 445, "cy": 915, "rx": 30, "ry": 50 },
       "fills": [
-        { "seed": [410, 1005], "color": "skin" },
-        { "seed": [395, 955], "color": "hair-chestnut" }
-      ]
-    },
-    {
-      "id": "c12",
-      "name": "에디",
-      "bbox": [466, 926, 90, 106],
-      "hit": { "cx": 512, "cy": 980, "rx": 40, "ry": 50 },
-      "fills": [
-        { "seed": [530, 1000], "color": "skin-warm" }
+        { "seed": [447, 904], "color": "skin" },
+        { "seed": [453, 963], "color": "teal" }
       ]
     }
   ]
