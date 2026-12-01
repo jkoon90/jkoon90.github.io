@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "check:style": "node scripts/check-style.mjs",
-    "screenshot": "bash scripts/screenshot.sh"
+    "screenshot": "bash scripts/screenshot.sh",
+    "crowd:colorize": "node scripts/crowd/colorize.mjs",
+    "test": "node --test \"scripts/**/*.test.mjs\" \"src/**/*.test.ts\""
   },
   "dependencies": {
     "geist": "^1.9.2",
@@ -31,6 +33,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.1",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

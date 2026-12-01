@@ -1,0 +1,21 @@
+{
+  "threshold": 200,
+  "palette": {
+    "skin": "#f2c9a5",
+    "hair": "#6b4a2b",
+    "shirt": "#4a7bc8"
+  },
+  "characters": [
+    {
+      "id": "c01",
+      "name": "temp",
+      "bbox": [560, 525, 100, 200],
+      "hit": { "cx": 613, "cy": 590, "rx": 40, "ry": 60 },
+      "fills": [
+        { "seed": [613, 587], "color": "skin" },
+        { "seed": [590, 570], "color": "hair" },
+        { "seed": [613, 660], "color": "shirt" }
+      ]
+    }
+  ]
+}
