@@ -85,7 +85,7 @@ export default function Home() {
             </Section>
 
             <Section title="Work">
-              <ul className="space-y-2">
+              <ul className="space-y-3 sm:space-y-2">
                 {work.map((item) => (
                   <li
                     key={item.id}
@@ -103,7 +103,10 @@ export default function Home() {
                       ) : (
                         item.company
                       )}
-                      <span className="text-gray-900"> · {item.role}</span>
+                      <span className="hidden text-gray-900 sm:inline"> · </span>
+                      <span className="block text-copy-14 text-gray-900 sm:inline sm:text-copy-16">
+                        {item.role}
+                      </span>
                     </span>
                     <span className="shrink-0 text-label-13 text-gray-900">
                       {item.period}
