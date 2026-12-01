@@ -21,8 +21,12 @@ export interface Post extends PostMeta {
   content: string;
 }
 
-/** 프로덕션 빌드에서는 draft 글을 제외한다. 개발 서버에서는 모두 보인다. */
-const showDrafts = process.env.NODE_ENV !== "production";
+/**
+ * 프로덕션 빌드에서는 draft 글을 제외한다. 개발 서버에서는 모두 보인다.
+ * SHOW_DRAFTS=1 은 로컬 스크린샷 검증용 (배포 워크플로우에서는 쓰지 않는다).
+ */
+const showDrafts =
+  process.env.NODE_ENV !== "production" || process.env.SHOW_DRAFTS === "1";
 
 function toDateString(value: unknown, field: string, file: string): string {
   if (value instanceof Date) return value.toISOString().slice(0, 10);

@@ -32,9 +32,19 @@ draft: true   # 공개할 때 지우거나 false로
 | --- | --- |
 | `src/content/portfolio.ts` | 홈 화면의 프로젝트·경력·기술 스택 데이터 |
 | `src/lib/site.ts` | 사이트 URL, 이름, 연락처 |
+| `src/app/globals.css` | 디자인 토큰 (색·타이포, 라이트/다크) |
 | `src/app/blog` | 글 목록·상세 (MDX, rehype-pretty-code) |
 | `src/app/rss.xml`, `sitemap.ts`, `robots.ts` | 피드와 검색엔진용 파일 |
 | `src/app/llms.txt` | AI 검색·에이전트용 사이트 요약 ([llmstxt.org](https://llmstxt.org)) |
+
+## 스타일
+
+스타일 규칙과 작업 절차는 `.claude/skills/site-style/SKILL.md`에 있습니다.
+
+```bash
+npm run check:style   # 토큰 규칙 검사 (hex, 임의값, 기본 팔레트 금지)
+npm run screenshot    # 라이트·다크 × 데스크톱·모바일 스크린샷 → .screenshots/
+```
 
 ## 배포
 
