@@ -1,23 +1,32 @@
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
-import { formatDate, type PostMeta } from "@/lib/posts";
+import type { PostMeta } from "@/lib/posts";
 
+function shortDate(date: string) {
+  return date.slice(0, 7).replace("-", ".");
+}
+
+/** 글 목록 한 줄: 제목 ··· 날짜 (leerob.com 방식) */
 export function PostList({ posts }: { posts: PostMeta[] }) {
   return (
-    <ul className="divide-y divide-white/5">
+    <ul className="-mx-2">
       {posts.map((post) => (
-        <li key={post.slug} className="py-6">
-          <Link href={`/blog/${post.slug}/`} className="group block">
-            <div className="flex items-center gap-3 text-sm text-[#8888a0] mb-2">
-              <time dateTime={post.date}>{formatDate(post.date)}</time>
-              <span aria-hidden>·</span>
-              <span>{post.readingMinutes}분</span>
-              {post.draft && <Badge variant="accent">draft</Badge>}
-            </div>
-            <h3 className="text-xl font-bold text-white group-hover:text-[#a5a0ff] transition-colors mb-2">
+        <li key={post.slug}>
+          <Link
+            href={`/blog/${post.slug}/`}
+            className="group flex items-baseline justify-between gap-6 rounded-md px-2 py-2 transition-colors hover:bg-gray-100"
+          >
+            <span className="text-copy-16 text-gray-1000">
               {post.title}
-            </h3>
-            <p className="text-[#8888a0] leading-relaxed">{post.description}</p>
+              {post.draft && (
+                <span className="ml-2 text-label-13 text-gray-800">draft</span>
+              )}
+            </span>
+            <time
+              dateTime={post.date}
+              className="shrink-0 text-label-13 text-gray-900"
+            >
+              {shortDate(post.date)}
+            </time>
           </Link>
         </li>
       ))}

@@ -1,65 +1,303 @@
 @import "tailwindcss";
-@plugin "@tailwindcss/typography";
 
-@theme inline {
-  --color-background: #0f0f1a;
-  --color-foreground: #e0e0e0;
-  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+/*
+ * Design tokens — 규칙은 .claude/skills/site-style/SKILL.md 참고.
+ * 구조는 Vercel Geist(100–1000 스케일, 용도별 단계)를 따르고 값은 이 사이트용으로 정했다.
+ * 컴포넌트에서는 아래 토큰 유틸리티만 쓴다 (hex·임의값 금지).
+ */
+
+:root {
+  --background-1: #ffffff;
+  --background-2: #fafafa;
+
+  /* 100–300 배경 · 400–600 보더 · 700–800 강조 배경 · 900 보조 텍스트 · 1000 기본 텍스트 */
+  --gray-100: #f5f5f5;
+  --gray-200: #efefef;
+  --gray-300: #e8e8e8;
+  --gray-400: #e0e0e0;
+  --gray-500: #cfcfcf;
+  --gray-600: #b0b0b0;
+  --gray-700: #8f8f8f;
+  --gray-800: #7a7a7a;
+  --gray-900: #5f5f5f;
+  --gray-1000: #171717;
+
+  /* 본문 장문 텍스트 — 1000보다 한 단계 부드럽게 (토스 기술 블로그 방식) */
+  --text-article: #2b2b2b;
+
+  --accent: #0068d6;
+  --accent-subtle: #e9f2fe;
+  --highlight: #fff4c2;
+
+  color-scheme: light;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background-1: #0a0a0a;
+    --background-2: #111111;
+
+    --gray-100: #1a1a1a;
+    --gray-200: #1f1f1f;
+    --gray-300: #262626;
+    --gray-400: #2e2e2e;
+    --gray-500: #3d3d3d;
+    --gray-600: #525252;
+    --gray-700: #6b6b6b;
+    --gray-800: #7c7c7c;
+    --gray-900: #a1a1a1;
+    --gray-1000: #ededed;
+
+    --text-article: #d6d6d6;
+
+    --accent: #52a8ff;
+    --accent-subtle: #0f2440;
+    --highlight: #3a3212;
+
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-background-1: var(--background-1);
+  --color-background-2: var(--background-2);
+  --color-gray-100: var(--gray-100);
+  --color-gray-200: var(--gray-200);
+  --color-gray-300: var(--gray-300);
+  --color-gray-400: var(--gray-400);
+  --color-gray-500: var(--gray-500);
+  --color-gray-600: var(--gray-600);
+  --color-gray-700: var(--gray-700);
+  --color-gray-800: var(--gray-800);
+  --color-gray-900: var(--gray-900);
+  --color-gray-1000: var(--gray-1000);
+  --color-article: var(--text-article);
+  --color-accent: var(--accent);
+  --color-accent-subtle: var(--accent-subtle);
+
+  /* 레이아웃 폭: max-w-content(본문 한 컬럼) */
+  --container-content: 40rem;
+}
+
+/* ── Typography (Geist 명명 규칙: heading / label / copy + 픽셀 크기) ── */
+@utility text-heading-32 {
+  font-size: 2rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+@utility text-heading-24 {
+  font-size: 1.5rem;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+@utility text-heading-20 {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+@utility text-heading-16 {
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+/* label: 한 줄 텍스트 (메타 정보, 목록 날짜, 내비게이션) */
+@utility text-label-14 {
+  font-size: 0.875rem;
+  line-height: 1.43;
+}
+@utility text-label-13 {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+/* copy: 여러 줄 텍스트 (한국어 기준 행간) */
+@utility text-copy-16 {
+  font-size: 1rem;
+  line-height: 1.75;
+}
+@utility text-copy-14 {
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+/* ── Base ── */
 html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--color-background);
-  color: var(--color-foreground);
+  background: var(--background-1);
+  color: var(--gray-1000);
   font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
   word-break: keep-all;
   overflow-wrap: break-word;
 }
 
-/* 블로그 본문 */
-.prose-post {
-  --tw-prose-invert-body: #d4d4dc;
-  --tw-prose-invert-links: #a5a0ff;
-  --tw-prose-invert-code: #e0e0e0;
-  line-height: 1.85;
-  word-break: keep-all;
+::selection {
+  background: var(--highlight);
 }
-.prose-post :where(h2, h3) a {
-  text-decoration: none;
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* 텍스트 링크 기본형: 밑줄은 옅게, hover 시 진하게 */
+.link {
+  text-decoration-line: underline;
+  text-decoration-color: var(--gray-500);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms;
+}
+.link:hover {
+  text-decoration-color: var(--gray-1000);
+}
+
+/* ── Article (블로그 본문) — 토스 기술 블로그식 한국어 가독성 ── */
+.article {
+  color: var(--text-article);
+  font-size: 1.0625rem; /* 17px */
+  line-height: 1.8;
+  letter-spacing: -0.003em;
+}
+.article > * + * {
+  margin-top: 1.25em;
+}
+.article :where(h2) {
+  margin-top: 2.75em;
+  color: var(--gray-1000);
+  font-size: 1.5rem;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.article :where(h3) {
+  margin-top: 2.25em;
+  color: var(--gray-1000);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.article :where(h2, h3) + * {
+  margin-top: 0.75em;
+}
+.article :where(h2, h3) a {
   color: inherit;
+  text-decoration: none;
 }
-.prose-post :where(code):not(pre code) {
-  background: rgba(108, 99, 255, 0.15);
-  padding: 0.15em 0.4em;
-  border-radius: 0.375rem;
-  font-weight: 500;
+.article :where(strong) {
+  color: var(--gray-1000);
+  font-weight: 600;
 }
-.prose-post :where(code):not(pre code)::before,
-.prose-post :where(code):not(pre code)::after {
-  content: none;
+.article :where(a:not(h2 a, h3 a)) {
+  color: var(--gray-1000);
+  text-decoration-line: underline;
+  text-decoration-color: var(--gray-500);
+  text-underline-offset: 3px;
 }
-.prose-post pre {
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 0.75rem;
-  padding: 1rem 0;
+.article :where(a:not(h2 a, h3 a)):hover {
+  text-decoration-color: var(--gray-1000);
 }
-.prose-post pre code {
+.article :where(ul, ol) {
+  padding-left: 1.25em;
+}
+.article :where(ul) {
+  list-style: disc;
+}
+.article :where(ol) {
+  list-style: decimal;
+}
+.article :where(li) + li {
+  margin-top: 0.375em;
+}
+.article :where(li)::marker {
+  color: var(--gray-700);
+}
+.article :where(blockquote) {
+  border-left: 2px solid var(--gray-500);
+  padding-left: 1em;
+  color: var(--gray-900);
+}
+.article :where(hr) {
+  margin: 3em 0;
+  border-color: var(--gray-400);
+}
+.article :where(img) {
+  border-radius: 8px;
+  border: 1px solid var(--gray-400);
+}
+.article :where(table) {
+  width: 100%;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  border-collapse: collapse;
+}
+.article :where(th) {
+  color: var(--gray-1000);
+  font-weight: 600;
+  text-align: left;
+}
+.article :where(th, td) {
+  padding: 0.5em 0.75em 0.5em 0;
+  border-bottom: 1px solid var(--gray-400);
+}
+
+/* inline code */
+.article :where(code):not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  padding: 0.15em 0.35em;
+  border-radius: 4px;
+  background: var(--gray-200);
+  color: var(--gray-1000);
+}
+
+/* code block (rehype-pretty-code, light/dark 듀얼 테마) */
+.article :where(figure[data-rehype-pretty-code-figure]) {
+  margin-left: 0;
+  margin-right: 0;
+}
+.article :where(pre) {
+  overflow-x: auto;
+  padding: 1em 0;
+  border: 1px solid var(--gray-400);
+  border-radius: 8px;
+  background: var(--background-2);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+.article pre code {
   display: grid;
 }
-.prose-post [data-line] {
+.article [data-line] {
   padding: 0 1.25rem;
 }
-.prose-post [data-highlighted-line] {
-  background: rgba(108, 99, 255, 0.18);
+.article [data-highlighted-line] {
+  background: var(--accent-subtle);
 }
-.prose-post [data-rehype-pretty-code-title] {
+.article [data-rehype-pretty-code-title] {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: #8888a0;
-  margin-bottom: -0.5rem;
+  font-size: 0.8125rem;
+  color: var(--gray-900);
+  margin-bottom: 0.5em;
+}
+.article code[data-theme] span {
+  color: var(--shiki-light);
+}
+@media (prefers-color-scheme: dark) {
+  .article code[data-theme] span {
+    color: var(--shiki-dark);
+  }
 }

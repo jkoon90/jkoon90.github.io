@@ -7,7 +7,6 @@ import rehypeSlug from "rehype-slug";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypePrettyCode from "rehype-pretty-code";
 import { mdxComponents } from "@/components/mdx-components";
-import { Badge } from "@/components/ui/badge";
 import { formatDate, getAllPosts, getPost } from "@/lib/posts";
 import { absoluteUrl, site } from "@/lib/site";
 
@@ -64,7 +63,13 @@ export default async function PostPage({ params }: Params) {
         rehypePlugins: [
           rehypeSlug,
           [rehypeAutolinkHeadings, { behavior: "wrap" }],
-          [rehypePrettyCode, { theme: "github-dark-dimmed", keepBackground: true }],
+          [
+            rehypePrettyCode,
+            {
+              theme: { light: "github-light", dark: "github-dark-dimmed" },
+              keepBackground: false,
+            },
+          ],
         ],
       },
     },
@@ -85,37 +90,29 @@ export default async function PostPage({ params }: Params) {
   };
 
   return (
-    <main className="max-w-3xl mx-auto px-6 pt-32 pb-24">
+    <main>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <Link href="/blog/" className="text-sm text-[#8888a0] hover:text-white">
-        ← 글 목록
+      <Link href="/blog/" className="text-label-14 text-gray-900 hover:text-gray-1000">
+        ← Writing
       </Link>
       <article className="mt-8">
-        <header className="mb-10 pb-8 border-b border-white/5">
-          <h1 className="text-3xl md:text-4xl font-bold text-white leading-tight mb-4">
-            {post.title}
-          </h1>
-          <div className="flex flex-wrap items-center gap-3 text-sm text-[#8888a0]">
+        <header className="mb-10">
+          <h1 className="text-heading-32 text-gray-1000">{post.title}</h1>
+          <p className="mt-3 text-label-13 text-gray-900">
             <time dateTime={post.date}>{formatDate(post.date)}</time>
-            {post.updated && <span>(수정 {formatDate(post.updated)})</span>}
-            <span aria-hidden>·</span>
-            <span>{post.readingMinutes}분</span>
-            {post.draft && <Badge variant="accent">draft</Badge>}
-          </div>
-          {post.tags.length > 0 && (
-            <div className="flex flex-wrap gap-2 mt-4">
-              {post.tags.map((tag) => (
-                <Badge key={tag}>{tag}</Badge>
-              ))}
-            </div>
-          )}
+            {post.updated && <> · 수정 {formatDate(post.updated)}</>}
+            {" · "}
+            {post.readingMinutes}분
+            {post.tags.length > 0 && <> · {post.tags.join(", ")}</>}
+            {post.draft && <> · draft</>}
+          </p>
         </header>
-        <div className="prose prose-invert max-w-none prose-post">{content}</div>
+        <div className="article">{content}</div>
       </article>
     </main>
   );

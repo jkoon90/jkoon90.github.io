@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
-import { SiteHeader } from "@/components/site-header";
-import { Footer } from "@/components/sections/footer";
+import type { Metadata, Viewport } from "next";
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
+import { SiteFooter } from "@/components/site-footer";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -26,6 +27,13 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" }, // style-ok: 브라우저 UI 색
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" }, // style-ok
+  ],
+};
+
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -44,8 +52,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ko" className="antialiased">
+    <html lang="ko" className={`${GeistSans.variable} ${GeistMono.variable}`}>
       <head>
+        {/* 한글 글리프는 Pretendard가 담당 (Geist는 라틴 전용) */}
         <link
           rel="stylesheet"
           crossOrigin="anonymous"
@@ -59,9 +68,10 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <SiteHeader />
-        {children}
-        <Footer />
+        <div className="mx-auto max-w-content px-6 pt-16 pb-12 md:pt-24">
+          {children}
+          <SiteFooter />
+        </div>
       </body>
     </html>
   );
