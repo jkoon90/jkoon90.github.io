@@ -75,6 +75,12 @@ description: jkoon90.github.io의 스타일·레이아웃·컴포넌트를 만�
 - 이미지를 바꿀 때는 주인공(강조 인물)이 가로 20–80%, 세로 30–70% 안에 오도록 고른다. 화면 비율에 따라 가장자리가 잘리기 때문이다. 1024×768, 1440×900 두 크기로 확인한다.
 - **다크 모드에서 `invert`를 쓰지 않는다.** 인물의 피부·머리색까지 뒤집힌다 (`hue-rotate`로도 복구 안 됨). 원본을 그대로 두고 `dark:brightness-90`으로 눈부심만 줄인다.
 - 홈 데스크톱(`lg` 이상)에서만 보인다. 블로그 페이지에는 넣지 않는다.
+- **군중 오버레이** (`crowd-overlay.tsx`, `crowd-dialog.tsx`): 일러스트 위에 SVG를 겹친다. hover하면 군중 인물이 채색되고, 누르면 아래쪽 대화창이 뜬다. 원칙 #2(모션 최소화)의 의도된 예외다.
+- SVG는 `viewBox="0 0 768 1376"` + `preserveAspectRatio="xMidYMid slice"`라 좌표가 모두 원본 이미지 픽셀이다. `object-cover`와 같은 방식으로 잘리므로 어떤 화면 비율에서도 선과 겹친다.
+- 채색 스프라이트는 `public/images/crowd/<id>.webp`이고 `npm run crowd:colorize`가 `scripts/crowd/characters.json`(id, 이름, bbox, 클릭 타원 hit)에서 만든다. 직접 고치지 않는다.
+- **이미지를 교체하면 `characters.json`의 bbox·hit·시드를 다시 잡고 `npm run crowd:colorize`를 돌린다.** 좌표가 어긋난다.
+- 모션 예외는 이 컴포넌트에 한한다: 스프라이트 페이드 150ms, 대화창 타자 효과 약 30ms/글자. `prefers-reduced-motion`에서는 페이드 없이(`motion-reduce:transition-none`) 문장을 즉시 다 보여 준다. 다른 곳에 퍼뜨리지 않는다.
+- 다크 모드 `dark:brightness-90`은 이미지와 오버레이를 감싼 래퍼에 둔다. 이미지·스프라이트에 따로 걸지 않는다.
 
 ## 금지 (자동 검사됨)
 
