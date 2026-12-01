@@ -54,7 +54,9 @@ description: jkoon90.github.io의 스타일·레이아웃·컴포넌트를 만�
 
 ### 레이아웃
 
-- 모든 페이지는 `max-w-content`(40rem) 한 컬럼, 좌측 정렬, 좌우 `px-6`. layout.tsx에서 이미 감싸고 있다.
+- layout.tsx는 바깥 여백(`px-6`, 상하 패딩)만 잡는다. 각 페이지는 `<Column>`(`components/column.tsx`)으로 본문을 감싼다. `max-w-content`(40rem) 한 컬럼, 가운데 정렬, 푸터 포함.
+- 홈만 데스크톱(`lg` 이상)에서 좌우 분할이다. 왼쪽 60%(`lg:w-3/5 lg:pr-12`) 안에서 본문이 가운데 정렬되고, 오른쪽 40%(`fixed inset-y-0 right-0 w-2/5`)를 일러스트가 화면 높이 가득 채운다. 모바일·태블릿에서는 일러스트를 숨긴다.
+- 블로그 목록·글 페이지에는 일러스트를 넣지 않는다. 읽기에 방해된다.
 - 간격은 Tailwind 기본 스케일(4px 단위)만 쓴다. 홈 섹션 사이 `space-y-14`, 섹션 제목과 내용 사이 `mb-3`.
 - 반응형 분기는 최소화한다. 한 컬럼이라 대부분 필요 없다.
 
@@ -65,6 +67,14 @@ description: jkoon90.github.io의 스타일·레이아웃·컴포넌트를 만�
 - **목록 한 줄 (제목 ··· 날짜):** `components/post-list.tsx` 재사용
 - **홈 섹션:** `components/section.tsx` 재사용
 - **새 외부 링크:** `target="_blank" rel="noopener noreferrer"`
+
+### 일러스트 (`components/profile-illustration.tsx`)
+
+- 이미지: `public/images/profile-illustration.webp` (원본 768×1376, 흑백 선화 + 주인공 한 명만 채색). 교체할 때도 WebP로 변환해 300KB 이하로 둔다.
+- `next/image`의 `fill` + `object-cover object-center`로 오른쪽 패널을 꽉 채운다 (테두리·모서리 없음, 풀블리드). 한국어 `alt`를 유지한다.
+- 이미지를 바꿀 때는 주인공(강조 인물)이 가로 20–80%, 세로 30–70% 안에 오도록 고른다. 화면 비율에 따라 가장자리가 잘리기 때문이다. 1024×768, 1440×900 두 크기로 확인한다.
+- **다크 모드에서 `invert`를 쓰지 않는다.** 인물의 피부·머리색까지 뒤집힌다 (`hue-rotate`로도 복구 안 됨). 원본을 그대로 두고 `dark:brightness-90`으로 눈부심만 줄인다.
+- 홈 데스크톱(`lg` 이상)에서만 보인다. 블로그 페이지에는 넣지 않는다.
 
 ## 금지 (자동 검사됨)
 

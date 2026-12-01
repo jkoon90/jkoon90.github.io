@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import { SiteFooter } from "@/components/site-footer";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -68,9 +67,8 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <div className="mx-auto max-w-content px-6 pt-16 pb-12 md:pt-24">
+        <div className="px-6 pt-16 pb-12 md:pt-24">
           {children}
-          <SiteFooter />
         </div>
       </body>
     </html>
